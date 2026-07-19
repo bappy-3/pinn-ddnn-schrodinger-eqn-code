@@ -202,4 +202,4 @@ Contributions are welcome! Please feel free to submit issues or pull requests.
 
 ## 📧 Contact
 
-For questions or collaboration inquiries: research@institution.edu
+For questions or collaboration inquiries: al.mustafiz.242@northsouth.edu
