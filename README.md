@@ -179,18 +179,7 @@ Tests verify:
 
 ## 📝 Citation
 
-If you use this code or dataset, please cite:
-
-```bibtex
-@article{your_paper_2026,
-  title={Systematic Comparison of Physics-Informed and Data-Driven Neural Networks 
-         for Predicting Electronic Properties: A Case Study on the 1D Schrödinger Equation},
-  author={Your Name and Co-authors},
-  journal={arXiv preprint},
-  year={2026},
-  url={https://arxiv.org/abs/XXXX.XXXXX}
-}
-```
+If you use this code or dataset, please cite.
 
 ## 📄 License
 
