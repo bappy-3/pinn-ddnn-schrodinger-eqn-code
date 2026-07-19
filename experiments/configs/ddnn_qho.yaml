@@ -1,0 +1,40 @@
+# DDNN Experiment Configuration: Quantum Harmonic Oscillator
+
+experiment_name: ddnn_qho_ground_state
+potential: qho
+omega: 1.0
+
+# Quantum state
+quantum_number: 0
+
+# Spatial domain
+domain: [-10.0, 10.0]
+N_grid: 10000
+
+# DDNN architecture
+model:
+  hidden_layers: [64, 64, 64, 64]
+  activation: tanh
+
+# Training
+training:
+  epochs: 20000
+  lr: 0.001
+  batch_size: 32
+  lr_decay_step: 5000
+  lr_decay_factor: 0.5
+  early_stopping_patience: 2000
+  print_interval: 1000
+  validation_split: 0.2
+
+# Data
+data:
+  N_train: 1000
+  N_val: 200
+  subsampling: uniform
+  noise_level: 0.0  # For clean training; set to 0.01, 0.02, 0.05, 0.1 for noise experiments
+
+# Output
+output_dir: ./experiments/results/ddnn_qho
+save_checkpoint: true
+save_predictions: true

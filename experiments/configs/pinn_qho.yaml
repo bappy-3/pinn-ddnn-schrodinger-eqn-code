@@ -1,0 +1,49 @@
+# PINN Experiment Configuration: Quantum Harmonic Oscillator
+
+experiment_name: pinn_qho_ground_state
+potential: qho
+omega: 1.0
+
+# Quantum state
+quantum_number: 0
+
+# Spatial domain
+domain: [-10.0, 10.0]
+N_grid: 10000
+
+# PINN architecture
+model:
+  hidden_layers: [64, 64, 64, 64]
+  activation: sine
+
+# Training
+training:
+  epochs: 50000
+  lr: 0.001
+  lr_decay_step: 5000
+  lr_decay_factor: 0.5
+  batch_size: null  # Full batch for PINN
+  early_stopping_patience: 5000
+  print_interval: 1000
+
+# Loss weights
+loss_weights:
+  lambda_pde: 1.0
+  lambda_bc: 100.0
+  lambda_norm: 10.0
+  lambda_ortho: 0.0
+
+# Collocation points
+collocation:
+  N: 1000
+  sampling: uniform  # or 'LHS'
+
+# Normalization integration
+normalization:
+  N: 10000
+  method: trapezoidal
+
+# Output
+output_dir: ./experiments/results/pinn_qho
+save_checkpoint: true
+save_predictions: true

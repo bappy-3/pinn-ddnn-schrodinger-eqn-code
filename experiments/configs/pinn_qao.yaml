@@ -1,0 +1,47 @@
+# PINN Experiment Configuration: Quartic Anharmonic Oscillator
+
+experiment_name: pinn_qao_ground_state
+potential: qao
+lambda: 0.1
+
+# Quantum state
+quantum_number: 0
+
+# Spatial domain
+domain: [-10.0, 10.0]
+N_grid: 10000
+
+# PINN architecture
+model:
+  hidden_layers: [64, 64, 64, 64]
+  activation: sine
+
+# Training
+training:
+  epochs: 50000
+  lr: 0.001
+  lr_decay_step: 5000
+  lr_decay_factor: 0.5
+  early_stopping_patience: 5000
+  print_interval: 1000
+
+# Loss weights
+loss_weights:
+  lambda_pde: 1.0
+  lambda_bc: 100.0
+  lambda_norm: 10.0
+  lambda_ortho: 0.0
+
+# Collocation points
+collocation:
+  N: 1000
+  sampling: uniform
+
+# Normalization integration
+normalization:
+  N: 10000
+
+# Output
+output_dir: ./experiments/results/pinn_qao
+save_checkpoint: true
+save_predictions: true
